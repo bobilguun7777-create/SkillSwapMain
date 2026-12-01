@@ -2,6 +2,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { supabase } from "./lib/supabase";
 import Auth from "./Auth";
+import ScienceBackdrop from "./ScienceBackdrop";
 
 function App() {
   const [session, setSession] = useState(null);
@@ -394,6 +395,7 @@ if (sessionError) {
 
   return (
     <div className={`app-shell ${theme}`}>
+      <ScienceBackdrop />
       <aside className="sidebar">
         <button
           className="brand"

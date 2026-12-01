@@ -34,6 +34,8 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-
   --success: #34795a;
   --shadow: 0 14px 40px rgba(34, 55, 39, .055);
   min-height: 100vh;
+  position: relative;
+  isolation: isolate;
   display: flex;
   background: var(--bg);
   color: var(--text);
@@ -53,6 +55,25 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-
   --success: #83d0a2;
   --shadow: 0 18px 48px rgba(0, 0, 0, .18);
 }
+.app-shell.dark .science-backdrop,
+.auth-dark .science-backdrop { color: rgba(198, 226, 151, .2); }
+
+/* Animated math and physics notes */
+.science-backdrop { position: fixed; z-index: 0; inset: 0; overflow: hidden; color: rgba(61, 101, 54, .18); pointer-events: none; }
+.science-note { position: absolute; display: block; white-space: nowrap; font: italic 700 19px 'Comic Sans MS', 'Comic Sans', cursive; letter-spacing: .25px; animation: note-drift 13s ease-in-out infinite alternate; }
+.note-energy { top: 15%; left: 30%; transform: rotate(-8deg); }
+.note-motion { top: 27%; right: 9%; animation-delay: -4s; transform: rotate(7deg); }
+.note-triangle { left: 7%; bottom: 18%; font-size: 16px; animation-delay: -7s; transform: rotate(-5deg); }
+.note-integral { right: 5%; bottom: 20%; font-size: 22px; animation-delay: -2s; transform: rotate(5deg); }
+.note-wave { top: 60%; left: 52%; font-size: 15px; animation-delay: -9s; transform: rotate(-4deg); }
+.note-sum { top: 10%; right: 30%; font-size: 14px; animation-delay: -5s; transform: rotate(4deg); }
+.science-sketch { position: absolute; width: 150px; height: auto; overflow: visible; fill: none; stroke: currentColor; stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 5 5; animation: sketch-drift 25s linear infinite; }
+.science-sketch .sketch-dot { fill: currentColor; stroke: none; }
+.sketch-orbit { top: 37%; left: 8%; width: 145px; transform: rotate(-8deg); }
+.sketch-wave { right: 20%; bottom: 8%; width: 190px; animation-delay: -8s; }
+.sketch-vectors { top: 13%; right: 8%; width: 135px; animation-delay: -15s; }
+@keyframes note-drift { from { translate: 0 0; } to { translate: 0 -12px; } }
+@keyframes sketch-drift { from { stroke-dashoffset: 0; translate: 0 0; } to { stroke-dashoffset: -80; translate: 0 -8px; } }
 
 /* Workspace rail */
 .sidebar {
@@ -83,7 +104,7 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-
 .logout-link { color: #c4d2c8; font-size: 12px; }
 
 /* Main workspace */
-.main-content { width: calc(100% - 258px); min-width: 0; margin-left: 258px; }
+.main-content { position: relative; z-index: 1; width: calc(100% - 258px); min-width: 0; margin-left: 258px; }
 .topbar { height: 75px; display: flex; align-items: center; justify-content: space-between; padding: 0 clamp(24px, 4.2vw, 62px); background: rgba(255,254,250,.78); border-bottom: 1px solid var(--border); }
 .dark .topbar { background: rgba(28,41,34,.84); }
 .breadcrumb { display: flex; align-items: center; gap: 11px; color: var(--muted); font-size: 12px; }
@@ -287,6 +308,7 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-
   .stat-card { min-height: 128px; padding: 15px; }
   .skill-grid { gap: 12px; }
   .section-heading { align-items: flex-start; }
+  .note-sum, .sketch-vectors { display: none; }
 }
 @media (max-width: 540px) {
   .page-container { padding-left: 15px; padding-right: 15px; }
@@ -321,4 +343,5 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+  .science-note, .science-sketch { animation: none !important; }
 }
