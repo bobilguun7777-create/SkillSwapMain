@@ -297,6 +297,13 @@ if (sessionError) {
     skill => skill.skill_type === "offering"
   );
 
+  const upcomingSessions = sessions
+    .filter(item =>
+      ["requested", "accepted"].includes(item.status) &&
+      new Date(item.scheduled_at) >= new Date()
+    )
+    .sort((a, b) => new Date(a.scheduled_at) - new Date(b.scheduled_at));
+
   const filteredSkills = useMemo(() => {
     return skills.filter(skill => {
       const matchesSearch = [
@@ -542,6 +549,84 @@ if (sessionError) {
                       <strong>{profile?.grade || "—"}</strong>
                       <small>Student profile</small>
                     </div>
+                  </section>
+
+                  <section className="dashboard-tools" aria-label="Your next steps">
+                    <article className="dashboard-panel next-up-panel">
+                      <div className="dashboard-panel-heading">
+                        <div>
+                          <span className="eyebrow">YOUR SCHEDULE</span>
+                          <h2>Coming up</h2>
+                        </div>
+                        <button className="text-action" onClick={() => navigate("My Sessions")}>
+                          All sessions <span aria-hidden="true">→</span>
+                        </button>
+                      </div>
+
+                      {upcomingSessions.length > 0 ? (
+                        <div className="upcoming-list">
+                          {upcomingSessions.slice(0, 2).map(item => {
+                            const date = new Date(item.scheduled_at);
+                            const isTeacher = item.teacher_id === session.user.id;
+
+                            return (
+                              <div className="upcoming-session" key={item.id}>
+                                <div className="session-date-tile">
+                                  <span>{date.toLocaleDateString(undefined, { month: "short" })}</span>
+                                  <strong>{date.getDate()}</strong>
+                                </div>
+                                <div className="upcoming-session-info">
+                                  <strong>{item.skills?.title || "Skill session"}</strong>
+                                  <span>
+                                    {isTeacher ? "Teaching" : "Learning"} · {date.toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" })}
+                                  </span>
+                                </div>
+                                <span className={`session-pill ${item.status}`}>{item.status}</span>
+                              </div>
+                            );
+                          })}
+                        </div>
+                      ) : (
+                        <div className="upcoming-empty">
+                          <span className="upcoming-empty-mark" aria-hidden="true">↗</span>
+                          <div>
+                            <strong>Nothing on your calendar yet.</strong>
+                            <p>Find a skill you’d like to learn and send a session request.</p>
+                          </div>
+                          <button className="secondary-button" onClick={() => navigate("Marketplace")}>
+                            Find a session
+                          </button>
+                        </div>
+                      )}
+                    </article>
+
+                    <article className="dashboard-panel topics-panel">
+                      <div className="dashboard-panel-heading">
+                        <div>
+                          <span className="eyebrow">START SOMEWHERE</span>
+                          <h2>Explore a topic</h2>
+                        </div>
+                        <span className="topic-spark" aria-hidden="true">✳</span>
+                      </div>
+                      <p className="topics-copy">Pick an interest and see what students are sharing.</p>
+                      <div className="topic-shortcuts">
+                        {["Academics", "Programming", "Languages", "Arts & Design"].map((topic, index) => (
+                          <button
+                            key={topic}
+                            className={`topic-shortcut topic-tone-${index + 1}`}
+                            onClick={() => {
+                              setPage("Marketplace");
+                              setSearch("");
+                              setCategoryFilter(topic);
+                              setMessage("");
+                            }}
+                          >
+                            <span>{topic}</span>
+                            <span aria-hidden="true">↗</span>
+                          </button>
+                        ))}
+                      </div>
+                    </article>
                   </section>
 
                   <section className="content-section">
