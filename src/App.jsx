@@ -37,6 +37,9 @@ function Dashboard({ session }) {
   const [search, setSearch] = useState("");
   const [categoryFilter, setCategoryFilter] = useState("All");
   const [typeFilter, setTypeFilter] = useState("offering");
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(
+    () => localStorage.getItem("skillswap-sidebar-collapsed") === "true"
+  );
   const [theme, setTheme] = useState(
     () => localStorage.getItem("skillswap-theme") || "light"
   );
@@ -304,6 +307,32 @@ if (sessionError) {
     )
     .sort((a, b) => new Date(a.scheduled_at) - new Date(b.scheduled_at));
 
+  const leaderboard = useMemo(() => {
+    const scores = new Map();
+
+    skills.filter(skill => skill.skill_type === "offering").forEach(skill => {
+      const current = scores.get(skill.owner_id) || {
+        id: skill.owner_id,
+        name: skill.profiles?.display_name || "Student",
+        count: 0,
+      };
+      current.count += 1;
+      scores.set(skill.owner_id, current);
+    });
+
+    if (!scores.has(session.user.id)) {
+      scores.set(session.user.id, {
+        id: session.user.id,
+        name: profile?.display_name || "Student",
+        count: 0,
+      });
+    }
+
+    return [...scores.values()].sort((a, b) =>
+      b.count - a.count || a.name.localeCompare(b.name)
+    );
+  }, [skills, session.user.id, profile?.display_name]);
+
   const filteredSkills = useMemo(() => {
     return skills.filter(skill => {
       const matchesSearch = [
@@ -331,11 +360,18 @@ if (sessionError) {
     setMessage("");
   }
 
+  function toggleSidebar() {
+    const next = !sidebarCollapsed;
+    setSidebarCollapsed(next);
+    localStorage.setItem("skillswap-sidebar-collapsed", String(next));
+  }
+
   const navigation = [
     { name: "Dashboard", icon: "⌂" },
     { name: "Marketplace", icon: "⌕" },
     { name: "My Skills", icon: "◇" },
     { name: "My Sessions", icon: "◷" },
+    { name: "Leaderboard", icon: "★" },
     { name: "Add Skill", icon: "+" }
   ];
 
@@ -401,18 +437,29 @@ if (sessionError) {
   }
 
   return (
-    <div className={`app-shell ${theme}`}>
+    <div className={`app-shell ${theme} ${sidebarCollapsed ? "sidebar-collapsed" : ""}`}>
       <ScienceBackdrop />
       <aside className="sidebar">
-        <button
-          className="brand"
-          type="button"
-          onClick={() => navigate("Dashboard")}
-          aria-label="Go to SkillSwap dashboard"
-        >
-          <span className="brand-symbol">S</span>
-          <span>SkillSwap<span className="brand-dot">.</span></span>
-        </button>
+        <div className="sidebar-head">
+          <button
+            className="brand"
+            type="button"
+            onClick={() => navigate("Dashboard")}
+            aria-label="Go to SkillSwap dashboard"
+          >
+            <span className="brand-symbol">S</span>
+            <span>SkillSwap<span className="brand-dot">.</span></span>
+          </button>
+          <button
+            className="sidebar-toggle"
+            type="button"
+            onClick={toggleSidebar}
+            aria-label={sidebarCollapsed ? "Expand sidebar" : "Collapse sidebar"}
+            title={sidebarCollapsed ? "Expand sidebar" : "Collapse sidebar"}
+          >
+            {sidebarCollapsed ? "›" : "‹"}
+          </button>
+        </div>
 
         <div className="sidebar-label">WORKSPACE</div>
 
@@ -422,6 +469,8 @@ if (sessionError) {
               key={item.name}
               className={`nav-link ${page === item.name ? "selected" : ""}`}
               onClick={() => navigate(item.name)}
+              aria-label={item.name}
+              title={sidebarCollapsed ? item.name : undefined}
             >
               <span className="nav-icon">{item.icon}</span>
               {item.name}
@@ -433,18 +482,24 @@ if (sessionError) {
         </nav>
 
         <div className="sidebar-bottom">
-          <div className="sidebar-profile">
-            <div className="profile-avatar">
+          <button
+            className="sidebar-profile"
+            type="button"
+            onClick={() => navigate("Profile")}
+            aria-label="Open your profile"
+            title="Open your profile"
+          >
+            <span className="profile-avatar">
               {(profile?.display_name || "S")
                 .charAt(0).toUpperCase()}
-            </div>
+            </span>
             <div className="profile-details">
               <strong>{profile?.display_name || "Student"}</strong>
               <span>{profile?.grade ? `Grade ${profile.grade}` : "Student account"}</span>
             </div>
-          </div>
+          </button>
 
-          <button className="nav-link logout-link" onClick={logout}>
+          <button className="nav-link logout-link" onClick={logout} title={sidebarCollapsed ? "Sign out" : undefined}>
             <span className="nav-icon">↗</span>
             Sign out
           </button>
@@ -736,6 +791,51 @@ if (sessionError) {
                       </button>
                     </div>
                   )}
+                </section>
+              )}
+
+              {page === "Leaderboard" && (
+                <section className="content-section page-section">
+                  <div className="page-heading">
+                    <span className="eyebrow">COMMUNITY SPOTLIGHT</span>
+                    <h1>Skill <span>leaders.</span></h1>
+                    <p>Students ranked by the number of skills they’re sharing.</p>
+                  </div>
+
+                  <div className="leaderboard-card">
+                    <div className="leaderboard-heading">
+                      <div>
+                        <span className="eyebrow">THIS COMMUNITY</span>
+                        <h2>Top skill sharers</h2>
+                      </div>
+                      <span className="leaderboard-count">{leaderboard.length} students</span>
+                    </div>
+
+                    <div className="leaderboard-list">
+                      {leaderboard.slice(0, 10).map((student, index) => (
+                        <div
+                          className={`leaderboard-row ${student.id === session.user.id ? "leaderboard-you" : ""}`}
+                          key={student.id}
+                        >
+                          <span className={`leaderboard-rank rank-${index + 1}`}>
+                            {index + 1}
+                          </span>
+                          <span className="leaderboard-avatar">
+                            {student.name.charAt(0).toUpperCase()}
+                          </span>
+                          <span className="leaderboard-student">
+                            <strong>{student.name}</strong>
+                            {student.id === session.user.id && <small>You</small>}
+                          </span>
+                          <span className="leaderboard-score">
+                            <strong>{student.count}</strong>
+                            <small>{student.count === 1 ? "skill" : "skills"}</small>
+                          </span>
+                        </div>
+                      ))}
+                    </div>
+                    <p className="leaderboard-note">Only published “Skills to learn” listings count toward this board.</p>
+                  </div>
                 </section>
               )}
 
