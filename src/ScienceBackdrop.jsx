@@ -6,7 +6,10 @@ export default function ScienceBackdrop() {
       <span className="science-note note-triangle">a² + b² = c²</span>
       <span className="science-note note-integral">∫ f(x) dx</span>
       <span className="science-note note-wave">λ = v / f</span>
-      <span className="science-note note-sum">Σ xᵢ = x₁ + x₂ + ···</span>
+      <span className="science-note note-sum">Σ xᵢ = 1 + 2 + 3 + …</span>
+      <span className="science-note note-pi">π ≈ 3.14159</span>
+      <span className="science-note note-quadratic">x = (−b ± √(b² − 4ac)) / 2a</span>
+      <span className="science-note note-chemistry">2H₂ + O₂ → 2H₂O</span>
 
       <svg className="science-sketch sketch-orbit" viewBox="0 0 180 140">
         <circle cx="90" cy="70" r="21" />

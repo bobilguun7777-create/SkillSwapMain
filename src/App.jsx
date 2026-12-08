@@ -29,6 +29,88 @@ function App() {
   return session ? <Dashboard session={session} /> : <Auth />;
 }
 
+function SkillSprint() {
+  const [playing, setPlaying] = useState(false);
+  const [secondsLeft, setSecondsLeft] = useState(10);
+  const [score, setScore] = useState(0);
+  const [target, setTarget] = useState(0);
+  const [best, setBest] = useState(() => Number(localStorage.getItem("skillswap-sprint-best") || 0));
+
+  useEffect(() => {
+    if (!playing) return undefined;
+    const timer = window.setInterval(() => setSecondsLeft(current => Math.max(0, current - 1)), 1000);
+    const finish = window.setTimeout(() => {
+      setSecondsLeft(0);
+      setPlaying(false);
+    }, 10000);
+    return () => {
+      window.clearInterval(timer);
+      window.clearTimeout(finish);
+    };
+  }, [playing]);
+
+  useEffect(() => {
+    if (!playing) return undefined;
+    const shuffle = window.setInterval(() => {
+      setTarget(current => (current + 1 + Math.floor(Math.random() * 2)) % 3);
+    }, 720);
+    return () => window.clearInterval(shuffle);
+  }, [playing]);
+
+  function startGame() {
+    setScore(0);
+    setSecondsLeft(10);
+    setTarget(current => (current + 1 + Math.floor(Math.random() * 2)) % 3);
+    setPlaying(true);
+  }
+
+  function tapSpot(index) {
+    if (!playing || index !== target) return;
+    setScore(current => {
+      const next = current + 1;
+      if (next > best) {
+        setBest(next);
+        localStorage.setItem("skillswap-sprint-best", String(next));
+      }
+      return next;
+    });
+    setTarget(Math.floor(Math.random() * 3));
+  }
+
+  return (
+    <section className="arcade-panel" aria-label="Skill Sprint mini-game">
+      <div className="arcade-copy">
+        <span className="arcade-kicker"><span className="arcade-light" /> THE SKILLSWAP ARCADE</span>
+        <h2>Skill <span>Sprint!</span></h2>
+        <p>Tap the glowing star before it zips to a new spot. You have 10 seconds!</p>
+        <div className="arcade-scoreboard" aria-live="polite">
+          <span>TIME <strong>{secondsLeft}s</strong></span>
+          <span>POINTS <strong>{score}</strong></span>
+          <span>PERSONAL BEST <strong>{best}</strong></span>
+        </div>
+        <button className="arcade-start" onClick={startGame}>
+          {playing ? "Restart sprint ↻" : secondsLeft === 0 ? "Play again ↻" : "Start a sprint ▶"}
+        </button>
+      </div>
+      <div className={`arcade-board ${playing ? "arcade-playing" : ""}`}>
+        {[0, 1, 2].map(index => (
+          <button
+            key={index}
+            type="button"
+            className={`arcade-spot ${playing && target === index ? "spot-lit" : ""}`}
+            onClick={() => tapSpot(index)}
+            aria-label={playing && target === index ? "Tap the glowing star" : "Arcade target spot"}
+            disabled={!playing}
+          >
+            {playing && target === index ? "✦" : "·"}
+          </button>
+        ))}
+      </div>
+      <div className="arcade-ticket" aria-hidden="true">✦</div>
+    </section>
+  );
+}
+
 function Dashboard({ session }) {
   const [profile, setProfile] = useState(null);
   const [skills, setSkills] = useState([]);
@@ -523,19 +605,6 @@ if (sessionError) {
               {theme === "light" ? "☾" : "☀"}
             </button>
 
-            <button
-              className="topbar-user"
-              type="button"
-              onClick={() => navigate("Profile")}
-              aria-label="Open your profile"
-              title="Open your profile"
-            >
-              <span className="mini-avatar">
-                {(profile?.display_name || "S")
-                  .charAt(0).toUpperCase()}
-              </span>
-              <span>{profile?.display_name || "Student"}</span>
-            </button>
           </div>
         </header>
 
@@ -605,6 +674,8 @@ if (sessionError) {
                       <small>Student profile</small>
                     </div>
                   </section>
+
+                  <SkillSprint />
 
                   <section className="dashboard-tools" aria-label="Your next steps">
                     <article className="dashboard-panel next-up-panel">
