@@ -1,6 +1,11 @@
 export default function ScienceBackdrop() {
   return (
     <div className="science-backdrop" aria-hidden="true">
+      <div className="shooting-starfield">
+        <span className="shooting-star star-one" />
+        <span className="shooting-star star-two" />
+        <span className="shooting-star star-three" />
+      </div>
       <span className="science-note note-energy">E = mc²</span>
       <span className="science-note note-motion">F = ma</span>
       <span className="science-note note-triangle">a² + b² = c²</span>
