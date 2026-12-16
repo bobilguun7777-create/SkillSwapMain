@@ -4,6 +4,7 @@ import { supabase } from "./lib/supabase";
 import Auth from "./Auth";
 import ScienceBackdrop from "./ScienceBackdrop";
 import SkillSwapMark from "./SkillSwapMark";
+import SigmaPendulum from "./SigmaPendulum";
 
 function getNextTarget(current) {
   return (current + 1 + Math.floor(Math.random() * 2)) % 3;
@@ -526,6 +527,7 @@ if (sessionError) {
   return (
     <div className={`app-shell ${theme} ${sidebarCollapsed ? "sidebar-collapsed" : ""}`}>
       <ScienceBackdrop />
+      <SigmaPendulum />
       <aside className="sidebar">
         <div className="sidebar-head">
           <button

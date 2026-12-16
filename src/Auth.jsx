@@ -3,6 +3,7 @@ import { useState } from "react";
 import { supabase } from "./lib/supabase";
 import ScienceBackdrop from "./ScienceBackdrop";
 import SkillSwapMark from "./SkillSwapMark";
+import SigmaPendulum from "./SigmaPendulum";
 
 export default function Auth() {
   const [mode, setMode] = useState("signup");
@@ -68,6 +69,7 @@ export default function Auth() {
   return (
     <div className={`auth-page auth-${theme}`}>
       <ScienceBackdrop />
+      <SigmaPendulum />
       <button className="auth-theme-toggle" onClick={toggleTheme}>
         {theme === "light" ? "☾ Dark mode" : "☀ Light mode"}
       </button>
