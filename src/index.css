@@ -804,16 +804,11 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-
   .note-sum, .sketch-vectors { display: none; }
 }
 
-/* Draggable summation pendant */
-.sigma-toy-layer { position: fixed; z-index: 60; inset: 0; pointer-events: none; }
+/* Draggable spring pendulum */
 .sigma-string-layer { position: fixed; z-index: 60; inset: 0; width: 100vw; height: 100vh; overflow: visible; pointer-events: none; }
-.sigma-cord-shadow { fill: none; stroke: rgba(29, 19, 49, .34); stroke-width: 5; stroke-linecap: round; }
-.sigma-cord { fill: none; stroke: #e9bd5e; stroke-width: 2; stroke-linecap: round; filter: drop-shadow(0 1px 1px rgba(32, 20, 54, .25)); }
-.sigma-anchor { position: fixed; z-index: 61; top: 72px; right: 24px; width: 12px; height: 12px; border: 2px solid #f5d27d; border-radius: 50%; background: #57339a; box-shadow: 0 0 0 4px rgba(245,210,125,.15); pointer-events: none; }
-.sigma-pendant { position: fixed; z-index: 62; width: 58px; height: 58px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0; padding: 0; border: 2px solid #f2ce71; border-radius: 50%; background: radial-gradient(circle at 32% 25%, #7042bb, #34205f 75%); color: #ffe7a0; box-shadow: 0 8px 20px rgba(25,14,48,.26), inset 0 1px 0 rgba(255,255,255,.3); cursor: grab; pointer-events: auto; touch-action: none; user-select: none; transition: box-shadow .18s, scale .18s; }
-.sigma-pendant:hover { scale: 1.06; box-shadow: 0 10px 25px rgba(25,14,48,.32), 0 0 0 5px rgba(242,206,113,.17); }
-.sigma-pendant:active, .sigma-pendant.is-dragging { cursor: grabbing; scale: 1.08; box-shadow: 0 12px 26px rgba(25,14,48,.34), 0 0 0 6px rgba(242,206,113,.2); }
-.sigma-glyph { display: block; font: 700 26px/1 Georgia, serif; }
-.sigma-label { margin-top: 2px; font: 800 6px/1 'DM Sans', sans-serif; letter-spacing: 1.3px; }
-@keyframes sigma-wiggle { 0%,100% { transform: rotate(0); } 25% { transform: rotate(-16deg) scale(1.12); } 60% { transform: rotate(13deg) scale(1.08); } }
-.sigma-glyph { animation: sigma-wiggle .52s cubic-bezier(.34,1.56,.64,1) both; }
+.sigma-cord-shadow { fill: none; stroke: rgba(0,0,0,.3); stroke-width: 4; stroke-linecap: round; }
+.sigma-cord { fill: none; stroke: rgba(255,255,255,.84); stroke-width: 2; stroke-linecap: round; filter: drop-shadow(0 1px 2px rgba(0,0,0,.35)); }
+.sigma-pendant { position: fixed; z-index: 62; width: 48px; height: 48px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 0; background: transparent; color: #fff; box-shadow: none; cursor: grab; pointer-events: auto; touch-action: none; user-select: none; transform: translate(-50%,-50%); }
+.sigma-pendant:hover { background: transparent; box-shadow: none; }
+.sigma-pendant:active, .sigma-pendant.is-dragging { cursor: grabbing; background: transparent; box-shadow: none; }
+.sigma-glyph { display: block; color: #fff; font: 700 39px/1 Georgia, serif; text-shadow: 0 1px 5px rgba(0,0,0,.45); }
