@@ -1,16 +1,9 @@
 export default function SkillSwapMark({ className = "" }) {
   return (
-    <svg
-      className={className}
-      viewBox="0 0 48 48"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      aria-hidden="true"
-      focusable="false"
-    >
-      <path d="M9 10h30m0 0-5-5m5 5-5 5M39 20H9m0 0 5-5m-5 5 5 5" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
-      <path d="M24 29c-4-3-9-4-15-2v13c6-2 11-1 15 3 4-4 9-5 15-3V27c-6-2-11-1-15 2Z" stroke="currentColor" strokeWidth="2.7" strokeLinecap="round" strokeLinejoin="round" />
-      <path d="M24 29v14" stroke="currentColor" strokeWidth="2.7" strokeLinecap="round" />
+    <svg className={className} viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+      <rect x="8" y="6" width="27" height="36" rx="3" transform="rotate(-8 8 6)" stroke="currentColor" strokeWidth="2.7" />
+      <rect x="13" y="8" width="27" height="36" rx="3" fill="currentColor" fillOpacity=".14" stroke="currentColor" strokeWidth="2.7" />
+      <path d="M20 19c-3-3-8 1-3 6l6 6 6-6c5-5 0-9-3-6l-3 3-3-3Z" fill="#ffb6cc" stroke="#ffb6cc" strokeLinejoin="round" />
     </svg>
   );
 }

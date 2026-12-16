@@ -2,9 +2,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { supabase } from "./lib/supabase";
 import Auth from "./Auth";
-import ScienceBackdrop from "./ScienceBackdrop";
 import SkillSwapMark from "./SkillSwapMark";
-import SigmaPendulum from "./SigmaPendulum";
 
 function getNextTarget(current) {
   return (current + 1 + Math.floor(Math.random() * 2)) % 3;
@@ -455,11 +453,11 @@ if (sessionError) {
   }
 
   const navigation = [
-    { name: "Dashboard", icon: "⌂" },
-    { name: "Marketplace", icon: "⌕" },
-    { name: "My Skills", icon: "◇" },
-    { name: "My Sessions", icon: "◷" },
-    { name: "Leaderboard", icon: "★" },
+    { name: "Dashboard", icon: "♠" },
+    { name: "Marketplace", icon: "♦" },
+    { name: "My Skills", icon: "♥" },
+    { name: "My Sessions", icon: "♣" },
+    { name: "Leaderboard", icon: "♛" },
     { name: "Add Skill", icon: "+" }
   ];
 
@@ -526,8 +524,6 @@ if (sessionError) {
 
   return (
     <div className={`app-shell ${theme} ${sidebarCollapsed ? "sidebar-collapsed" : ""}`}>
-      <ScienceBackdrop />
-      <SigmaPendulum />
       <aside className="sidebar">
         <div className="sidebar-head">
           <button
