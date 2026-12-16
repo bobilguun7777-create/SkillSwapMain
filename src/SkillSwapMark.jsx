@@ -8,8 +8,10 @@ export default function SkillSwapMark({ className = "" }) {
       aria-hidden="true"
       focusable="false"
     >
-      <path d="M15 4 5 20h10L11 44l18-28H18l6-12H15Z" fill="currentColor" />
-      <path d="M31 4 21 20h10L27 44l18-28H34l6-12H31Z" fill="currentColor" />
+      <path d="M15 4 5 18h10L11 33l15-19h-9l5-10h-7Z" fill="currentColor" />
+      <path d="M31 4 21 18h10L27 33l15-19h-9l5-10h-7Z" fill="currentColor" />
+      <path d="M24 36c-3-3-7-4-12-3v9c5-1 9 0 12 3 3-3 7-4 12-3v-9c-5-1-9 0-12 3Z" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M24 36v9" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
     </svg>
   );
 }
