@@ -2,6 +2,7 @@
 import { useState } from "react";
 import { supabase } from "./lib/supabase";
 import ScienceBackdrop from "./ScienceBackdrop";
+import SkillSwapMark from "./SkillSwapMark";
 
 export default function Auth() {
   const [mode, setMode] = useState("signup");
@@ -29,7 +30,7 @@ export default function Auth() {
 
     try {
       if (mode === "signup") {
-        const { error } = await supabase.auth.signUp({
+        const { data, error } = await supabase.auth.signUp({
           email,
           password,
           options: {
@@ -43,7 +44,9 @@ export default function Auth() {
         if (error) throw error;
 
         setMessage(
-          "Account created successfully! Check your email if confirmation is required."
+          data.session
+            ? "Account created. You’re signed in!"
+            : "Account created, but this project still requires email confirmation. Turn off email confirmations in Supabase Auth settings to sign in right away."
         );
       } else {
         const { error } = await supabase.auth.signInWithPassword({
@@ -71,7 +74,7 @@ export default function Auth() {
 
       <div className="auth-card">
         <div className="auth-brand">
-          <div className="auth-brand-symbol">S</div>
+          <div className="auth-brand-symbol"><SkillSwapMark className="skill-swap-mark" /></div>
           <span>SkillSwap<span>.</span></span>
         </div>
 

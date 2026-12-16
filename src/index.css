@@ -88,6 +88,8 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-
 .sidebar-toggle { width: 31px; height: 31px; flex: 0 0 31px; display: grid; place-items: center; border: 1px solid rgba(255,255,255,.2); border-radius: 10px; background: rgba(255,255,255,.06); color: #dce9dc; font-size: 21px; line-height: 1; transition: background .18s, color .18s; }
 .sidebar-toggle:hover { background: #c5e58b; color: #173e31; }
 .brand-symbol, .auth-brand-symbol { width: 38px; height: 38px; display: grid; place-items: center; border-radius: 13px; background: #b9df70; color: #183e30; font: 800 19px 'Comic Sans MS', 'Comic Sans', cursive; box-shadow: 0 6px 18px rgba(0,0,0,.15); }
+.skill-swap-mark { display: block; width: 24px; height: 24px; }
+.hero-center .skill-swap-mark { width: 56px; height: 56px; }
 .brand-dot { color: #b9df70; }
 .sidebar-label, .eyebrow { color: var(--muted); font-size: 10px; letter-spacing: 1.65px; font-weight: 800; }
 .sidebar-label { color: #92a99a; padding: 0 12px; margin-bottom: 13px; }

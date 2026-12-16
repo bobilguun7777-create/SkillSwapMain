@@ -1,8 +1,13 @@
 
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { supabase } from "./lib/supabase";
 import Auth from "./Auth";
 import ScienceBackdrop from "./ScienceBackdrop";
+import SkillSwapMark from "./SkillSwapMark";
+
+function getNextTarget(current) {
+  return (current + 1 + Math.floor(Math.random() * 2)) % 3;
+}
 
 function App() {
   const [session, setSession] = useState(null);
@@ -52,29 +57,27 @@ function SkillSprint() {
   useEffect(() => {
     if (!playing) return undefined;
     const shuffle = window.setInterval(() => {
-      setTarget(current => (current + 1 + Math.floor(Math.random() * 2)) % 3);
+      setTarget(getNextTarget(target));
     }, 720);
     return () => window.clearInterval(shuffle);
-  }, [playing]);
+  }, [playing, target]);
 
   function startGame() {
     setScore(0);
     setSecondsLeft(10);
-    setTarget(current => (current + 1 + Math.floor(Math.random() * 2)) % 3);
+    setTarget(getNextTarget(target));
     setPlaying(true);
   }
 
   function tapSpot(index) {
     if (!playing || index !== target) return;
-    setScore(current => {
-      const next = current + 1;
-      if (next > best) {
-        setBest(next);
-        localStorage.setItem("skillswap-sprint-best", String(next));
-      }
-      return next;
-    });
-    setTarget(Math.floor(Math.random() * 3));
+    const nextScore = score + 1;
+    setScore(nextScore);
+    if (nextScore > best) {
+      setBest(nextScore);
+      localStorage.setItem("skillswap-sprint-best", String(nextScore));
+    }
+    setTarget(getNextTarget(target));
   }
 
   return (
@@ -153,10 +156,10 @@ function Dashboard({ session }) {
     "Other"
   ];
 
-  function notify(text, type = "success") {
+  const notify = useCallback((text, type = "success") => {
     setMessage(text);
     setMessageType(type);
-  }
+  }, []);
 
   function changeTheme() {
     const next = theme === "light" ? "dark" : "light";
@@ -164,9 +167,7 @@ function Dashboard({ session }) {
     localStorage.setItem("skillswap-theme", next);
   }
 
-  async function loadData() {
-    setLoading(true);
-
+  const loadData = useCallback(async () => {
     const [profileResult, skillsResult] = await Promise.all([
       supabase
         .from("profiles")
@@ -225,7 +226,7 @@ if (sessionError) {
     }
 
     setLoading(false);
-  }
+  }, [notify, session.user.id]);
   async function respondToSession(sessionId, decision) {
   const { error } = await supabase.rpc("respond_to_session", {
     p_session_id: sessionId,
@@ -241,8 +242,12 @@ if (sessionError) {
   await loadData();
 }
   useEffect(() => {
-    loadData();
-  }, [session.user.id]);
+    const initialLoad = window.setTimeout(() => {
+      loadData();
+    }, 0);
+
+    return () => window.clearTimeout(initialLoad);
+  }, [loadData]);
 
   async function addSkill(e) {
     e.preventDefault();
@@ -529,7 +534,7 @@ if (sessionError) {
             onClick={() => navigate("Dashboard")}
             aria-label="Go to SkillSwap dashboard"
           >
-            <span className="brand-symbol">S</span>
+            <span className="brand-symbol"><SkillSwapMark className="skill-swap-mark" /></span>
             <span>SkillSwap<span className="brand-dot">.</span></span>
           </button>
           <button
@@ -645,7 +650,7 @@ if (sessionError) {
                     <div className="hero-art">
                       <div className="hero-orbit orbit-one"></div>
                       <div className="hero-orbit orbit-two"></div>
-                      <div className="hero-center">S</div>
+                      <div className="hero-center"><SkillSwapMark className="skill-swap-mark" /></div>
                       <span className="floating-star star-one">✳</span>
                       <span className="floating-star star-two">✦</span>
                       <span className="floating-star star-three">◇</span>
