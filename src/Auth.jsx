@@ -1,7 +1,9 @@
 
 import { useState } from "react";
 import { supabase } from "./lib/supabase";
+import ScienceBackdrop from "./ScienceBackdrop";
 import SkillSwapMark from "./SkillSwapMark";
+import SigmaPendulum from "./SigmaPendulum";
 
 export default function Auth() {
   const [mode, setMode] = useState("signup");
@@ -66,16 +68,11 @@ export default function Auth() {
 
   return (
     <div className={`auth-page auth-${theme}`}>
+      <ScienceBackdrop />
+      <SigmaPendulum />
       <button className="auth-theme-toggle" onClick={toggleTheme}>
         {theme === "light" ? "☾ Dark mode" : "☀ Light mode"}
       </button>
-
-      <section className="auth-story" aria-label="About SkillSwap">
-        <span className="auth-story-kicker">THE SKILLSWAP DECK</span>
-        <h1>Trade a skill.<br /><em>Find your next move.</em></h1>
-        <p>Share what you know, learn from someone new, and deal yourself a better next step.</p>
-        <div className="auth-story-suits" aria-hidden="true">{"\u2660  \u2665  \u2666  \u2663"}</div>
-      </section>
 
       <div className="auth-card">
         <div className="auth-brand">
